@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="/titlelogo-removebg-preview.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <!-- Cache Control Headers to prevent caching of index.html itself -->
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+
+    <!-- Aggressive cache clear & service worker unregistration -->
+    <script>
+      (function() {
+        if ('serviceWorker' in navigator) {
+          navigator.serviceWorker.getRegistrations().then(function(registrations) {
+            for (var i = 0; i < registrations.length; i++) {
+              registrations[i].unregister().then(function(success) {
+                if (success) {
+                  console.log('Unregistered stale service worker.');
+                  window.location.reload();
+                }
+              });
+            }
+          });
+        }
+        
+        if ('caches' in window) {
+          caches.keys().then(function(keys) {
+            keys.forEach(function(key) {
+              caches.delete(key).then(function() {
+                console.log('Cleared old Cache Storage: ' + key);
+              });
+            });
+          });
+        }
+      })();
+    </script>
+    
+    <!-- Primary Meta Tags -->
+    <title>Prolync | Enterprise Technology & Engineering</title>
+    <meta name="title" content="Prolync | Enterprise Technology & Engineering" />
+    <meta name="description" content="Prolync offers a full-stack engineering platform for intelligent systems, digital ecosystems, and high-performance software solutions." />
+
+    <link rel="canonical" href="https://prolync.in/" />
+
+    <!-- Open Graph / Facebook / WhatsApp / iMessage -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://prolync.in/" />
+    <meta property="og:title" content="Prolync | Enterprise Technology & Engineering" />
+    <meta property="og:description" content="Prolync offers a full-stack engineering platform for intelligent systems, digital ecosystems, and high-performance software solutions." />
+    <meta property="og:image" content="https://prolync.in/Prolync.png" />
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content="https://prolync.in/" />
+    <meta property="twitter:title" content="Prolync | Enterprise Technology & Engineering" />
+    <meta property="twitter:description" content="Prolync offers a full-stack engineering platform for intelligent systems, digital ecosystems, and high-performance software solutions." />
+    <meta property="twitter:image" content="https://prolync.in/Prolync.png" />
+    <script type="module" crossorigin src="/assets/index-B3-R_bFY.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-DvvprrDH.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
